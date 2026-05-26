@@ -1,37 +1,37 @@
-# Modelagem do Banco de Dados - Diagrama de Entidades e Relacionamentos (DER)
+# Estrutura do Banco de Dados (DER)
 
-Este documento descreve as entidades, atributos e relacionamentos lógicos do banco de dados `petshop_db`.
+Desenhei a modelagem do banco de dados `petshop_db` para guardar as informações de usuários, produtos e histórico de movimentações do pet shop. Abaixo está a descrição das tabelas e o diagrama visual.
 
-## 1. Representação Textual das Entidades
+## 1. Tabelas do Banco de Dados
 
-### Entidade: `usuario` (Funcionários do Pet Shop)
-* **idusuario** (INT, PK, Auto Increment) - Identificador único do funcionário.
-* **email** (VARCHAR(45)) - E-mail de usuário usado para realizar login.
-* **usuario_nome** (VARCHAR(45)) - Nome de exibição amigável do funcionário.
-* **senha** (VARCHAR(45)) - Senha de acesso criptografada ou em texto simples.
+### Tabela: `usuario` (Quem acessa o sistema)
+* **idusuario** (INT, PK, Auto Increment) - ID do funcionário.
+* **email** (VARCHAR(45)) - E-mail usado no login.
+* **usuario_nome** (VARCHAR(45)) - Nome que aparece no painel.
+* **senha** (VARCHAR(45)) - Senha de acesso.
 
-### Entidade: `produtos` (Itens do Estoque)
-* **idprodutos** (INT, PK, Auto Increment) - Identificador único do produto.
-* **genero** (VARCHAR(45)) - Nome do produto ou categoria (ex: Ração Golden).
-* **peso** (VARCHAR(45)) - Peso líquido ou volume (ex: 10.1kg).
-* **data_validade** (DATE) - Data limite de validade do produto.
-* **especie** (VARCHAR(45)) - Espécie recomendada (ex: Cão, Gato).
-* **porte_animal** (VARCHAR(45)) - Porte do animal indicado (ex: Médio).
-* **marca** (VARCHAR(45)) - Fabricante do produto (ex: Premier).
-* **quantidade** (INT) - Quantidade física atualmente em estoque.
-* **estoque_minimo** (INT) - Quantidade mínima exigida para alertar abastecimento.
+### Tabela: `produtos` (Itens do estoque)
+* **idprodutos** (INT, PK, Auto Increment) - ID do produto.
+* **genero** (VARCHAR(45)) - Nome/categoria do produto (ex: Ração Golden).
+* **peso** (VARCHAR(45)) - Peso ou volume (ex: 15kg).
+* **data_validade** (DATE) - Validade do produto.
+* **especie** (VARCHAR(45)) - Para qual animal serve (ex: Cão).
+* **porte_animal** (VARCHAR(45)) - Porte indicado (ex: Médio).
+* **marca** (VARCHAR(45)) - Marca do fabricante.
+* **quantidade** (INT) - Quantidade atual no estoque.
+* **estoque_minimo** (INT) - Quantidade mínima para gerar alertas de compra.
 
-### Entidade: `movimentacao` (Histórico de Entradas/Saídas)
-* **idmovimentacao** (INT, PK, Auto Increment) - Identificador único da transação.
-* **entrada** (VARCHAR(45)) - Quantidade de itens que entraram (0 se for saída).
-* **saida** (VARCHAR(45)) - Quantidade de itens que saíram (0 se for entrada).
-* **usuario_idusuario** (INT, FK) - ID do funcionário responsável pela operação.
-* **produtos_idprodutos** (INT, FK) - ID do produto que sofreu a alteração de saldo.
-* **data_movimentacao** (DATE) - Data informada da ocorrência da movimentação.
+### Tabela: `movimentacao` (Histórico de entradas e saídas)
+* **idmovimentacao** (INT, PK, Auto Increment) - ID da operação.
+* **entrada** (VARCHAR(45)) - Quantidade que entrou (ou 0 se for saída).
+* **saida** (VARCHAR(45)) - Quantidade que saiu (ou 0 se for entrada).
+* **usuario_idusuario** (INT, FK) - Quem realizou a movimentação.
+* **produtos_idprodutos** (INT, FK) - Qual produto foi alterado.
+* **data_movimentacao** (DATE) - Data em que a operação aconteceu.
 
 ---
 
-## 2. Diagrama de Relacionamentos (Mermaid)
+## 2. Diagrama ER (Mermaid)
 
 ```mermaid
 erDiagram
@@ -65,7 +65,7 @@ erDiagram
     PRODUTOS ||--o{ MOVIMENTACAO : "sofre"
 ```
 
-## 3. Regras de Integridade
-1. **Relacionamento Usuário -> Movimentação (1:N):** Um funcionário pode registrar nenhuma ou várias movimentações de estoque. Cada movimentação está associada obrigatoriamente a um único usuário.
-2. **Relacionamento Produto -> Movimentação (1:N):** Um produto pode passar por nenhuma ou várias movimentações de entrada/saída. Cada movimentação é atrelada a exatamente um produto.
-3. **Restrição de Exclusão (ON DELETE NO ACTION / CASCADE):** Para manter a rastreabilidade financeira e de estoque, exclusões são controladas. No script fornecido, caso o usuário queira remover um produto diretamente, o sistema garante a exclusão prévia de seus históricos associados de movimentação.
+## 3. Como os dados se relacionam (Regras)
+1. **Relação Usuário -> Movimentação (1:N):** Cada movimentação do sistema é vinculada obrigatoriamente a um usuário logado. Um usuário pode fazer várias movimentações.
+2. **Relação Produto -> Movimentação (1:N):** Cada movimentação é de um único produto, mas um produto pode ter várias movimentações registradas na história dele.
+3. **Exclusões no Banco:** Para não quebrar o histórico de estoque, se eu precisar excluir um produto, o banco garante que as movimentações antigas dele também sejam limpas para manter a integridade referencial.

@@ -1,30 +1,30 @@
-# Lista de Requisitos Funcionais (RF)
+# Requisitos Funcionais do Sistema
 
-Este documento descreve os Requisitos Funcionais do Sistema de Controle de Estoque para o Pet Shop.
+Esta é a lista com tudo o que o sistema de controle de estoque do Pet Shop precisa fazer na prática. Organizei por módulos para ficar mais fácil de entender.
 
-## 1. Módulo de Autenticação (Login)
-* **RF001 - Autenticação de Usuário:** O sistema deve permitir que gerentes e atendentes façam login utilizando e-mail e senha.
-* **RF002 - Redirecionamento Pós-Autenticação:** O sistema deve redirecionar o usuário autenticado diretamente para o painel principal (Dashboard).
-* **RF003 - Tratamento de Erro de Login:** O sistema deve validar as credenciais e, em caso de erro, exibir uma mensagem explicativa ("Deu ruim o Login") e manter o usuário na tela de login com o parâmetro de erro.
-* **RF004 - Proteção de Rotas:** O sistema deve bloquear o acesso de usuários não autenticados a qualquer tela interna (Dashboard, Cadastro, Estoque), redirecionando-os para a tela de login.
-* **RF005 - Encerramento de Sessão (Logout):** O sistema deve fornecer um botão de logout que destrói a sessão atual e redireciona o usuário para a tela de login.
+## 1. Login e Segurança (Autenticação)
+* **RF001 - Fazer Login:** O sistema deve permitir o login de gerentes e atendentes usando e-mail e senha cadastrados.
+* **RF002 - Redirecionamento após Login:** Assim que o usuário logar, ele deve ir direto para a Dashboard (tela principal).
+* **RF003 - Erro de Login:** Se a senha ou e-mail estiverem errados, o sistema deve mostrar o aviso "Deu ruim o Login" e continuar na tela de login.
+* **RF004 - Bloquear Páginas Internas:** Se alguém tentar entrar na Dashboard ou nas telas de cadastro/estoque direto pela URL sem estar logado, o sistema deve chutar de volta para a tela de login.
+* **RF005 - Botão de Logout:** O usuário deve conseguir deslogar do sistema clicando em um botão que destrói a sessão e volta para o login.
 
-## 2. Interface Principal (Dashboard)
-* **RF006 - Exibição do Nome do Usuário:** O painel principal deve exibir o nome do usuário autenticado e ativo na sessão.
-* **RF007 - Navegação Centralizada:** A dashboard deve fornecer atalhos de navegação rápidos e funcionais para a tela de Cadastro de Produtos e a tela de Gestão de Estoque.
+## 2. Painel Principal (Dashboard)
+* **RF006 - Mostrar Nome do Usuário:** O topo do painel principal precisa exibir o nome de quem está logado.
+* **RF007 - Menu de Navegação:** A Dashboard deve ter atalhos fáceis para a tela de Cadastro de Produtos e para a Gestão de Estoque.
 
 ## 3. Cadastro de Produtos
-* **RF008 - Inserção de Novo Produto:** O sistema deve permitir o cadastro de produtos contendo: gênero/nome, peso/volume, data de validade, espécie indicada, porte do animal, marca/fabricante, quantidade em estoque inicial e limite mínimo para alertas.
-* **RF009 - Edição de Produto:** O sistema deve permitir a alteração das informações de qualquer produto já cadastrado.
-* **RF010 - Exclusão de Produto:** O sistema deve permitir a remoção física de um produto e, por consequência, suas movimentações históricas associadas.
-* **RF011 - Validação de Dados de Cadastro:** O sistema deve validar no cliente (JS) e no servidor (PHP) se todos os campos obrigatórios foram informados e se os valores de estoque e estoque mínimo são numéricos e maiores/iguais a zero.
-* **RF012 - Campo de Busca de Produtos:** O sistema deve disponibilizar um campo de pesquisa que permita filtrar os produtos listados por gênero/nome, marca, espécie ou porte.
-* **RF013 - Listagem em Tempo Real:** A tela de cadastro deve listar em tempo real todos os produtos cadastrados com indicação visual crítica caso a quantidade esteja abaixo do mínimo.
+* **RF008 - Cadastrar Novo Produto:** O sistema deve salvar: nome do produto, peso, validade, espécie, porte do animal, marca, estoque inicial e estoque mínimo.
+* **RF009 - Editar Produto:** Deve ser possível alterar qualquer informação de um produto já cadastrado.
+* **RF010 - Excluir Produto:** Deve ser possível apagar um produto e também o histórico de movimentações dele automaticamente.
+* **RF011 - Validar Campos:** O sistema não pode deixar cadastrar se faltar algum campo. O estoque e o estoque mínimo precisam ser números válidos maiores ou iguais a zero.
+* **RF012 - Buscar Produtos:** Criar um campo de busca para filtrar a tabela de produtos por nome, marca, espécie ou porte.
+* **RF013 - Lista de Produtos cadastrados:** Exibir a tabela com todos os produtos na mesma tela de cadastro e destacar visualmente (ex: cor vermelha/amarela) os que estiverem com estoque abaixo do mínimo.
 
-## 4. Gestão de Estoque
-* **RF014 - Listagem em Ordem Alfabética:** A tela de movimentação deve listar os produtos ativos em ordem alfabética (por gênero/nome) para fácil localização.
-* **RF015 - Registro de Movimentações (Entrada e Saída):** O sistema deve permitir registrar operações de entrada (abastecimento) e saída (consumo/venda) para qualquer produto selecionado.
-* **RF016 - Informação de Data e Quantidade:** O operador deve informar obrigatoriamente a data em que ocorreu a movimentação e a quantidade movimentada.
-* **RF017 - Alertas de Estoque Mínimo:** Ao realizar uma movimentação de saída, o sistema deve verificar se a nova quantidade em estoque ficou menor do que o mínimo configurado para o produto. Se sim, deve exibir um alerta sonoro/visual em tela imediatamente.
-* **RF018 - Bloqueio de Saldo Negativo:** O sistema deve impedir saídas de estoque cuja quantidade informada seja superior ao saldo atualmente disponível.
-* **RF019 - Histórico de Rastreabilidade:** O sistema deve salvar cada entrada/saída em uma tabela de movimentação, registrando a data informada, a quantidade, o produto correspondente e o ID do usuário responsável pela ação.
+## 4. Gestão e Movimentações de Estoque
+* **RF014 - Lista de Produtos em Ordem Alfabética:** No formulário de movimentação, o campo de seleção de produtos deve listar as opções em ordem alfabética.
+* **RF015 - Registrar Entrada e Saída:** Deve ser possível registrar entradas (quando chega mais mercadoria) e saídas (vendas ou perdas).
+* **RF016 - Informar Data e Quantidade:** Toda movimentação precisa obrigatoriamente ter a quantidade e a data informadas.
+* **RF017 - Alerta de Estoque Mínimo:** Quando for feita uma saída e a quantidade restante ficar abaixo do estoque mínimo do produto, o sistema precisa mostrar um alerta visual/popup na hora.
+* **RF018 - Bloquear Estoque Negativo:** O sistema não pode deixar registrar uma saída maior do que a quantidade que temos disponível em estoque.
+* **RF019 - Histórico de Movimentações:** Salvar tudo na tabela de movimentações contendo a data, quantidade, produto e o usuário que fez o registro.
